@@ -1,0 +1,115 @@
+# Name: Ishan Biswas
+# Date: April 20, 2026
+# Title: Bank System
+# Purpose: Simulate a one-time banking transaction using conditional statements
+
+#constants
+valid_Id = "123456789"
+valid_Pass = "password123"
+
+#login input
+entered_Id = input("Enter your 9-digit account number: ")
+entered_Pass = input("Enter your password: ")
+
+#authentication
+if entered_Id == valid_Id and entered_Pass == valid_Pass:
+
+    print("\nAuthentication Successful\n")
+
+    #starting balances
+    savings_Amt = 500.00
+    chequing_Amt = 800.00
+    invest_Amt = 1200.00
+
+    #account menu
+    print("Select Account Type:")
+    print("1. Savings")
+    print("2. Chequing")
+    print("3. Investment")
+
+    account_Choice = int(input("Enter option (1-3): "))
+
+    #transaction menu
+    print("\nSelect Transaction:")
+    print("1. Deposit")
+    print("2. Withdrawal")
+
+    transaction_Choice = int(input("Enter option (1-2): "))
+
+    #input amount
+    amount = float(input("Enter amount: "))
+
+    #savings account
+    if account_Choice == 1:
+
+        if transaction_Choice == 1:
+            # Deposit (no fee)
+            savings_Amt = savings_Amt + amount
+
+        elif transaction_Choice == 2:
+            # Withdrawal (50 cent fee)
+            savings_Amt = savings_Amt - amount - 0.50
+
+    #chequing account
+    elif account_Choice == 2:
+
+        if transaction_Choice == 1:
+            # Deposit (1% fee)
+            fee = amount * 0.01
+            chequing_Amt = chequing_Amt + (amount - fee)
+
+        elif transaction_Choice == 2:
+            # Withdrawal ($1 fee if AMOUNT is even)
+            if amount % 2 == 0:
+                chequing_Amt = chequing_Amt - amount - 1
+            else:
+                chequing_Amt = chequing_Amt - amount
+
+    #investment account
+    elif account_Choice == 3:
+
+        if transaction_Choice == 1:
+            # Deposit (1% fee if BOTH balances > 100)
+            if invest_Amt > 100 and savings_Amt > 100:
+                fee = amount * 0.01
+                invest_Amt = invest_Amt + (amount - fee)
+            else:
+                invest_Amt = invest_Amt + amount
+
+        elif transaction_Choice == 2:
+            # Withdrawal ($2 fee if conditions met)
+            if invest_Amt % 3 == 0 and chequing_Amt > 50:
+                invest_Amt = invest_Amt - amount - 2
+            else:
+                invest_Amt = invest_Amt - amount
+
+    #display option
+    display_Choice = input("\nDo you want to display the balance (yes/no)? ")
+
+    if display_Choice.lower() == "yes":
+
+        print("\nWhich account do you want to view?")
+        print("1. Savings")
+        print("2. Chequing")
+        print("3. Investment")
+
+        view_Choice = int(input("Enter option (1-3): "))
+
+        if view_Choice == 1:
+            print("Savings Balance: $%.2f" % savings_Amt)
+        elif view_Choice == 2:
+            print("Chequing Balance: $%.2f" % chequing_Amt)
+        elif view_Choice == 3:
+            print("Investment Balance: $%.2f" % invest_Amt)
+
+    else:
+        print("Have a nice day!")
+
+    #final balances
+    print("\nFinal Balances:")
+    print("Savings: $%.2f" % savings_Amt)
+    print("Chequing: $%.2f" % chequing_Amt)
+    print("Investment: $%.2f" % invest_Amt)
+
+else:
+    print("\nAuthentication Failed")
